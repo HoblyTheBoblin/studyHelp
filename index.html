@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctor Encourager</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      padding-top: 50px;
+      background-color: #f0f8ff;
+    }
+
+    #doctor {
+      width: 150px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #doctor:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    #newMessage {
+      margin-top: 25px;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #newMessage:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Doctor image or emoji -->
+  <img id="doctor" src="doctor.jpg" alt="Doctor Emoji or Image">
+
+  <!-- Encouraging message -->
+  <div id="message">Click the button to get some encouragement!</div>
+
+  <!-- Button to generate new message -->
+  <br>
+  <button id="newMessage">Get Encouragement</button>
+
+  <script>
+    // Array of encouraging messages
+    const messages = [
+      "Be like Lexie Grey: Always keep learning!",
+      "Channel your inner Meredith: Stay strong under pressure.",
+      "Be like Derek Shepherd: Keep calm and solve problems.",
+      "Think like Dr. House: Question everything!",
+      "Be like Cristina Yang: Work hard and follow your passion.",
+      "Be like Alex Karev: Believe in yourself and grow.",
+      "Stay like Bailey: Lead with kindness and confidence.",
+      "Be like Izzie Stevens: Face challenges with heart and courage."
+    ];
+
+    const messageDiv = document.getElementById("message");
+    const newMessageBtn = document.getElementById("newMessage");
+
+    // Function to show a random message
+    function showRandomMessage() {
+      const random = messages[Math.floor(Math.random() * messages.length)];
+      messageDiv.textContent = random;
+    }
+
+    // Button click event
+    newMessageBtn.addEventListener("click", showRandomMessage);
+
+    // Optional: clicking doctor image also shows a random message
+    const doctor = document.getElementById("doctor");
+    doctor.addEventListener("click", showRandomMessage);
+  </script>
+
+</body>
+</html>
